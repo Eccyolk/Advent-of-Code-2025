@@ -6,7 +6,7 @@
 // Description: 
 // This Java program solves the Day 01 challenge of Advent of Code 2025.
 // It reads a list of dial rotations from an input file and calculates
-// how many times the dial lands on 0, which is the password for the safe.
+// how many times the dial lands on 0, both during and at the end of rotations.
 // ============================================================================
 
 package day01;
@@ -37,21 +37,24 @@ public class Solution {
                 char direction = rotation.charAt(0);
                 int distance = Integer.parseInt(rotation.substring(1));
 
-                // Update dial position based on direction
-                if (direction == 'L') {
-                    dialPosition = (dialPosition - distance) % 100;
-                } else if (direction == 'R') {
-                    dialPosition = (dialPosition + distance) % 100;
-                }
+                // Determine step (+1 for R, -1 for L)
+                int step = direction == 'R' ? 1 : -1;
 
-                // Wrap around negative positions
-                if (dialPosition < 0) {
-                    dialPosition += 100;
-                }
+                // Move dial one click at a time and count zeros
+                for (int i = 0; i < distance; i++) {
+                    dialPosition += step;
 
-                // Count when dial lands on 0
-                if (dialPosition == 0) {
-                    zeroCount++;
+                    // Wrap dial around 0-99
+                    if (dialPosition == 100) {
+                        dialPosition = 0;
+                    } else if (dialPosition == -1) {
+                        dialPosition = 99;
+                    }
+
+                    // Count when dial lands on 0
+                    if (dialPosition == 0) {
+                        zeroCount++;
+                    }
                 }
             }
 
